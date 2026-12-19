@@ -1,0 +1,93 @@
+/* ===== استایل سایت رزومه - فاطمه هنرپیشه ===== */
+
+/* ---- رنگ‌ها (اینجا رنگ کل سایت عوض می‌شود) ---- */
+:root{
+  --bg:#D2CDC3;        /* پس‌زمینه صفحه */
+  --surface:#e4e0d8;   /* پس‌زمینه کارت‌ها */
+  --text:#2a1516;      /* رنگ متن */
+  --muted:#5a4440;     /* متن کم‌رنگ‌تر */
+  --brand:#6e1f2e;     /* زرشکی اصلی */
+  --accent:#6e1f2e;
+  --dark:#3E1F20;      /* زرشکی تیره */
+  --line:#b9b0a3;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+/* حالت تاریک (وقتی گوشی یا سیستم Dark Mode است) */
+@media (prefers-color-scheme:dark){
+  :root{--bg:#2a1516;--surface:#3E1F20;--text:#D2CDC3;--muted:#AA9F95;--brand:#e08a9a;--accent:#AA9F95;--dark:#1d0d0e;--line:#5a3436}
+}
+
+/* ---- پایه ---- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif;line-height:1.9}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:auto;padding:0 20px}
+section{padding:48px 0}
+h2{font-size:1.5rem;margin:0 0 20px;border-right:5px solid var(--brand);padding-right:12px}
+
+/* ---- بالای سایت (Hero) با عکس پس‌زمینه ---- */
+header.hero{
+  /* لایه‌ی زرشکی روی عکس، تا نوشته‌ها خوانا بمانند.
+     برای دیده شدن بیشتر عکس، اعداد .82 و .9 را کمتر کن */
+  background:
+    linear-gradient(rgba(62,31,32,.82), rgba(62,31,32,.9)),
+    url("bg.jpg") center/cover no-repeat;
+  color:#ece7df;
+  padding:64px 0;
+}
+.hero .wrap{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+.hero h1{margin:0;font-size:2.2rem;font-weight:800}
+.hero p{margin:10px 0 20px;max-width:520px;color:#d2cdc3}
+
+/* عکس پروفایل (دایره‌ای) */
+.photo{
+  width:190px;
+  height:190px;
+  border-radius:50%;
+  object-fit:cover;          /* عکس کش نمی‌آید */
+  object-position:center 25%;/* چهره در قاب بماند */
+  border:5px solid #AA9F95;
+  background:#3E2B24;
+  flex:none;
+  display:block;
+}
+
+/* ---- دکمه‌ها ---- */
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:9px 20px;border-radius:12px;font-weight:600;border:2px solid #D2CDC3;color:#ece7df}
+.btn.main{background:#D2CDC3;border-color:#D2CDC3;color:#3E1F20}
+section .btn{border-color:var(--brand)}
+section .btn.main{background:var(--brand);color:var(--bg)}
+
+/* ---- کارت‌ها ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 6px;color:var(--brand);font-size:1.1rem}
+.card p{margin:0 0 10px;color:var(--muted);font-size:.95rem}
+
+/* ---- مهارت‌ها ---- */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--surface);border:1px solid var(--line);padding:4px 14px;border-radius:99px;color:var(--accent);font-weight:600;font-size:.9rem}
+
+/* ---- درباره من و آمار ---- */
+.lead{font-size:1.1rem;max-width:760px;margin:0 0 24px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;text-align:center}
+.stats b{display:block;font-size:2rem;color:var(--brand)}
+
+/* ---- بخش جلسه‌ی رایگان ---- */
+.cta{background:var(--dark);color:#D2CDC3;border-radius:20px;padding:32px;text-align:center}
+.cta .btn{display:inline-block;margin-top:12px}
+.cta .btn.main{background:#D2CDC3;border-color:#D2CDC3;color:#3E1F20}
+
+/* ---- پایین صفحه ---- */
+footer{text-align:center;padding:24px;color:var(--muted);font-size:.85rem}
+
+/* ---- موبایل ---- */
+@media (max-width:600px){
+  .hero .wrap{justify-content:center;text-align:center}
+  .hero p{margin-inline:auto}
+  .btns{justify-content:center}
+}
